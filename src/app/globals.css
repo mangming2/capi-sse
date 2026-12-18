@@ -810,6 +810,134 @@ a {
   opacity: 0.6;
 }
 
+/* ───────────────────────── 사진첩 ───────────────────────── */
+.section--album {
+  max-width: 1160px;
+}
+.section__lead {
+  margin: -24px 0 40px;
+  color: var(--ink-soft);
+  font-size: 18px;
+}
+.album {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  columns: 3 300px;
+  column-gap: 28px;
+}
+.album__item {
+  break-inside: avoid;
+  margin-bottom: 32px;
+}
+.album__card {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 12px 12px 0;
+  border: 0;
+  background: #fff;
+  font: inherit;
+  color: inherit;
+  text-align: center;
+  cursor: zoom-in;
+  box-shadow: 0 14px 30px rgba(43, 29, 18, 0.18);
+  transform: rotate(var(--tilt));
+  transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 0.3s;
+}
+.album__card:hover,
+.album__card:focus-visible {
+  transform: rotate(0deg) scale(1.04);
+  box-shadow: 0 22px 44px rgba(43, 29, 18, 0.28);
+  z-index: 1;
+}
+.album__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.album__cap {
+  display: block;
+  padding: 12px 4px 16px;
+  font-family: var(--f-round);
+  font-size: 17px;
+  line-height: 1.35;
+}
+.album__tag {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 1;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--yuzu);
+  font-family: var(--f-round);
+  font-size: 14px;
+  box-shadow: 0 3px 0 var(--yuzu-deep);
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(28, 18, 11, 0.88);
+  backdrop-filter: blur(6px);
+  animation: lb-in 0.2s ease-out;
+}
+@keyframes lb-in {
+  from { opacity: 0; }
+}
+.lightbox__fig {
+  margin: 0;
+  padding: 14px 14px 0;
+  background: #fff;
+  max-width: min(92vw, 720px);
+  animation: lb-pop 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@keyframes lb-pop {
+  from { transform: scale(0.85) rotate(-3deg); }
+}
+.lightbox__img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100svh - 160px);
+  margin: 0 auto;
+}
+.lightbox__fig figcaption {
+  padding: 14px 4px 18px;
+  text-align: center;
+  font-family: var(--f-round);
+  font-size: 19px;
+}
+.lightbox__fig b {
+  margin-right: 6px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--yuzu);
+  font-weight: 400;
+}
+.lightbox__nav,
+.lightbox__close {
+  position: fixed;
+  border: 0;
+  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 32px;
+  line-height: 1;
+  cursor: pointer;
+}
+.lightbox__nav--prev { left: 16px; top: 50%; translate: 0 -50%; }
+.lightbox__nav--next { right: 16px; top: 50%; translate: 0 -50%; }
+.lightbox__close { top: 16px; right: 16px; }
+
 /* ───────────────────────── 목격 제보 ───────────────────────── */
 .sight {
   display: grid;
@@ -921,6 +1049,27 @@ a {
   .vs__what {
     grid-column: 1 / -1;
     grid-row: 1;
+  }
+  .album {
+    columns: 2;
+    column-gap: 14px;
+  }
+  .album__card {
+    padding: 7px 7px 0;
+  }
+  .album__cap {
+    font-size: 14px;
+    padding: 8px 2px 10px;
+  }
+  .album__tag {
+    top: 12px;
+    left: 12px;
+    font-size: 12px;
+  }
+  .lightbox__nav {
+    top: auto;
+    bottom: 16px;
+    translate: none;
   }
   .sight,
   .sight--flip {

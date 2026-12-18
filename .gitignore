@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 사진첩 원본 — 실명·번호가 남아 있어 로컬에만 둠 (정리된 webp만 public/photos/album 으로 커밋)
+/assets/photos/album/

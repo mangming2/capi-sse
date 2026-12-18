@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "parts": "node scripts/cut-face.mjs",
-    "photos": "node scripts/photos.mjs"
+    "photos": "node scripts/photos.mjs",
+    "album": "node scripts/album.mjs"
   },
   "dependencies": {
     "next": "^15.5.29",

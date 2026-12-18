@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Album from "@/components/Album";
 import Capybara from "@/components/Capybara";
 import Intro from "@/components/Intro";
 import Sighting from "@/components/Sighting";
@@ -18,6 +19,7 @@ export default function Home() {
           <a href="#dex">도감</a>
           <a href="#vs">비교</a>
           <a href="#stats">지수</a>
+          <a href="#album">사진첩</a>
         </nav>
       </header>
 
@@ -157,6 +159,15 @@ export default function Home() {
               </li>
             ))}
           </ul>
+        </section>
+
+        {/* ───────── 사진첩 ───────── */}
+        <section className="section section--album" id="album">
+          <h2 className="section__title">
+            <span>04</span> {name} 사진첩
+          </h2>
+          <p className="section__lead">카피바라는 환경에 따라 다양한 형태로 관찰된다. 눌러서 크게 보기.</p>
+          <Album />
         </section>
 
         <Sighting index={2} />
